@@ -16,7 +16,6 @@ Code, prompts, model outputs and derived tables for a benchmark in which seven l
 | `plan_180426.md` | Study protocol (working draft of April 2026). The study was not registered. |
 | `journals_list.md`, `corpus_acquisition_plan.md` | Planning documents: journal list and corpus acquisition plan. |
 | `eval_queue.csv` | Queue and status table for Claude Opus 4.7, run 1, written by `scripts/09_eval_queue.py`. |
-| `qa_manual_checklist.csv` | The random 10% sample drawn for the manual blinding check. |
 | `examples/demo_blinded_manuscript.md` | Synthetic example of the blinded markdown input format. |
 | `DATA_NOTICE.md` | What is and is not redistributed. |
 

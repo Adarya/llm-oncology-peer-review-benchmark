@@ -11,7 +11,7 @@ Run from the repository root. Steps 1 to 7 build the corpus; the article texts t
 | `04_fetch_jats.py` | Downloads the JATS XML of each sampled article from PMC | Yes: source texts |
 | `05_run_oncoblind.py` | Runs `oncoblind/` to produce the blinded markdown | Yes: blinded texts |
 | `06_build_tracker.py` | Builds `corpus_tracker.csv` | Yes |
-| `07_qa_sample.py` | Draws the random 10% sample for the manual blinding check and writes `qa_manual_checklist.csv` | Yes: the sample list |
+| `07_qa_sample.py` | Draws the random 10% sample for the manual blinding check | Yes |
 | `08_run_eval.py`, `agents_config.py`, `eval_settings.json` | Scripted multi-agent runner for Claude Code | No. `eval_settings.json` is also read by `revision/swapped_examples_test/run_review_single.py` |
 | `09_eval_queue.py` | Builds and reports the run queue `eval_queue.csv` | No |
 | `10_export_prelim_results.py` | Exports tables and figures for one model | No |
