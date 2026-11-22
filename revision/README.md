@@ -1,13 +1,13 @@
 # Additional analyses
 
-Additional analyses of the paper (JMIR AI, manuscript 109122). All scripts run from the repository root. None of the analysis or summary scripts calls a model.
+Additional analyses of the paper. All scripts run from the repository root. None of the analysis or summary scripts calls a model.
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
 | `analyses/` | Analysis scripts and their output tables in `analyses/results/`. `common.py` holds data loading, agreement statistics and the bootstrap; `run_all.py` runs every script. |
-| `data/` | Input tables: `jcr_values.csv` (Journal Impact Factors and categories read from Journal Citation Reports on 28 October 2026, and the tier under each band set), `publication_dates.csv` (dates from the PMC XML, linked preprints from Europe PMC, presence of a meeting-presentation statement), `text_features.csv` (length, counts and keyword flags of the blinded texts). |
+| `data/` | Input tables: `jcr_values.csv` (Journal Impact Factors and categories read from Journal Citation Reports on 28 October 2026, and the tier under each band set), `publication_dates.csv` (dates from the PMC XML, linked preprints from Europe PMC, presence of a meeting-presentation statement), `text_features.csv` (length, counts and keyword flags of the blinded texts). `output_text_match.csv` holds, for each output, the similarity between its text and the blinded text of its manuscript, the rank of that manuscript among all sampled manuscripts, and the most similar manuscript. |
 | `venue_probe/` | `run_probe.py` (runner), `probe_prompt.md` (prompt), `clean.py` (writes the cleaned text), `sample_probe.csv` (the 496 records probed), call logs in `probe_claude-opus-4-7_original/` (blinded text, 496 logs), `probe_claude-opus-4-7_cleaned/` (cleaned text, 496 logs) and `probe_claude-sonnet-4-6_original/` (blinded text, 460 logs), `probe_summary.py` and its output `probe_summary.txt`. |
 | `swapped_examples_test/` | `run_review_single.py` (runner), `prompts_swap/` (chief prompt with swapped example journals), `sample.csv` (the 100 manuscripts), call logs in `original_examples/` and `swapped_examples/` (100 each), `compare_swap.py` and its outputs `swapped_examples_tiers.csv` and `swapped_examples_summary.txt`. |
 | `clinician_benchmark/` | `benchmark_summary.py` and its output `benchmark_summary.csv`. The individual ratings are available from the corresponding author on request. |
@@ -27,7 +27,7 @@ python revision/swapped_examples_test/compare_swap.py    # rewrites swapped_exam
 python revision/figures/make_flow_diagram.py             # writes flow_diagram.png and flow_diagram.pdf
 ```
 
-`baselines.py` and `publication_dates.py` read `data/text_features.csv` and `data/publication_dates.csv` when the article texts are absent; with `corpus/normalized/` and `corpus/raw/` present they rewrite the two tables. `run_probe.py`, `clean.py` and `run_review_single.py` need the article texts; the two runners call Claude Code. `benchmark_summary.py` needs the individual ratings.
+`baselines.py`, `publication_dates.py` and `output_text_match.py` read `data/text_features.csv`, `data/publication_dates.csv` and `data/output_text_match.csv` when the article texts are absent; with `corpus/normalized/` and `corpus/raw/` present they rewrite the three tables. `run_probe.py`, `clean.py` and `run_review_single.py` need the article texts; the two runners call Claude Code. `benchmark_summary.py` needs the individual ratings.
 
 ## Scripts, outputs and tables
 
@@ -61,6 +61,8 @@ Outputs are in `analyses/results/` unless a path is given. Table numbers refer t
 | | `before_vs_after_cutoff_within_tier.csv` | |
 | `analyses/recognition_vs_agreement.py` | `recognition_vs_agreement.csv`, `recognition_vs_agreement_differences.csv` | |
 | `analyses/auroc_tier_discrimination.py` | `auroc_tier_discrimination.csv` | S15 |
+| `analyses/output_text_match.py` | `output_text_match.csv` | |
+| (input) | `data/output_text_match.csv` | |
 | `venue_probe/probe_summary.py` | `venue_probe/probe_summary.txt` | |
 | `swapped_examples_test/compare_swap.py` | `swapped_examples_test/swapped_examples_summary.txt`, `swapped_examples_tiers.csv` | S8 |
 | `clinician_benchmark/benchmark_summary.py` | `clinician_benchmark/benchmark_summary.csv` | |

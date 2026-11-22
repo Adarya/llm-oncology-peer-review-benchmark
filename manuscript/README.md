@@ -1,6 +1,6 @@
 # Main analysis
 
-Run 1 of the seven models on the 485 analysed articles (JMIR AI, manuscript 109122).
+Run 1 of the seven models on the 485 analysed articles.
 
 The 485 articles are the 497 sampled records minus the 12 records in `_exclusions.csv`: 9 retraction notices, 1 reply, 1 commentary and 1 article without extractable text. The article without extractable text was not run; the other 11 were excluded after run 1, so 496 records have a run-1 output.
 

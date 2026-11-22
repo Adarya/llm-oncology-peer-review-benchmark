@@ -4,7 +4,7 @@
 
 Replacement journals, with bands read from Journal Citation Reports on 30 October 2026:
 
-- Tier 1 (JIF > 20): Annals of Oncology, Cancer Cell, Cancer Discovery, Molecular Cancer.
-- Tier 2 (JIF 10 to 20): J Exp Clin Cancer Res, J Immunother Cancer, JNCI, Neuro-Oncology, Leukemia.
+- Tier 1 (JIF ≥ 20): Annals of Oncology, Cancer Cell, Cancer Discovery, Molecular Cancer.
+- Tier 2 (JIF 10 to 19): J Exp Clin Cancer Res, J Immunother Cancer, JNCI, Neuro-Oncology, Leukemia.
 - Tier 3 (JIF 4 to 9.9): British J Cancer, International J Cancer.
 - Tier 4 (JIF < 4): Cancer Medicine, J Cancer Res Clin Oncol. Tier 4 lists three examples instead of four.

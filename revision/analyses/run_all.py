@@ -22,6 +22,7 @@ STEPS = [
     "publication_dates",
     "recognition_vs_agreement",
     "auroc_tier_discrimination",
+    "output_text_match",
 ]
 
 if __name__ == "__main__":

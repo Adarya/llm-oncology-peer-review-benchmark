@@ -1,6 +1,6 @@
 # Prompts
 
-Version 1.0 prompt files, used in every run reported in the paper (JMIR AI, manuscript 109122). The study was not registered. Settings per provider are in Supplementary Table S5 of the paper.
+Version 1.0 prompt files, used in every run reported in the paper. The study was not registered. Settings per provider are in Supplementary Table S5 of the paper.
 
 | File | Role |
 |---|---|

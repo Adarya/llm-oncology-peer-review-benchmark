@@ -1,6 +1,6 @@
 # LLM Oncology Peer Review Benchmark
 
-Code, prompts, model outputs and derived tables for a benchmark in which seven large language models assign a journal tier to 485 blinded oncology manuscripts. The outcome is agreement with the tier of the source journal. This repository accompanies the paper (JMIR AI, manuscript 109122).
+Code, prompts, model outputs and derived tables for a benchmark in which seven large language models assign a journal tier to 485 blinded oncology manuscripts. The outcome is agreement with the tier of the source journal.
 
 ## Contents
 
@@ -59,7 +59,7 @@ python revision/figures/make_flow_diagram.py
 
 ## How the model outputs were produced
 
-- **Anthropic models (Claude Opus 4.7, Sonnet 4.6, Haiku 4.5), all three runs.** An interactive Claude Code session sent batches of manuscripts to sub-agents. Each manuscript was assessed in one pass through the five specialist prompts and then the chief prompt, returning one JSON output. Outputs are labelled `single-agent`.
+- **Anthropic models (Claude Opus 4.7, Sonnet 4.6, Haiku 4.5), all three runs.** An interactive Claude Code session sent batches of manuscripts to sub-agents. Each manuscript was assessed in one pass through the five specialist prompts and then the chief prompt, returning one JSON output. Outputs are labelled `single-agent`, except one Claude Opus 4.7 run-1 output (PMC12679900), which is labelled `multi-agent`.
 - **Gemini 3 Flash Preview.** `scripts/11_run_eval_gemini.py`, Google Gen AI SDK for Python: five specialist calls, then a chief call, temperature 0.3. Outputs are labelled `multi-agent`. One full run and a partial second run (229 articles).
 - **OpenAI models (GPT-5.5, GPT-5.4 mini, GPT-5.2, medium reasoning effort).** Codex command-line interface, with the specialists and the chief as separate agents. Outputs are labelled `multi-agent`.
 
@@ -77,4 +77,4 @@ MIT. See `LICENSE`.
 
 ## Citation
 
-The accompanying paper (JMIR AI, manuscript 109122) and the archived repository, doi:10.5281/zenodo.21701757.
+The accompanying paper and the archived repository, doi:10.5281/zenodo.21701757.
