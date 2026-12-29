@@ -9,7 +9,7 @@ Code, prompts, model outputs and derived tables for a benchmark in which seven l
 | `oncoblind/` | Pipeline that converts JATS XML to blinded markdown. |
 | `scripts/` | Corpus acquisition, sampling, blinding and model-run scripts. See `scripts/README.md`. |
 | `prompts/` | Prompts (version 1.0), rubric and JSON output schema. See `prompts/README.md`. |
-| `results/` | Model outputs, one JSON file per model, manuscript and run: `results/<model>/<PMCID>/run_<n>.json`. Run 1 is in the repository. Runs 2 and 3 are in the release asset `outputs_runs_2_3.zip` (release `v1.2`). |
+| `results/` | Model outputs, one JSON file per model, manuscript and run: `results/<model>/<PMCID>/run_<n>.json`. Run 1 is in the repository. Runs 2 and 3 are in the release asset `outputs_runs_2_3.zip` (release `v1.3`). |
 | `corpus_tracker.csv` | The 497 sampled records: tier, journal, cancer domain, study type, blinding checks. |
 | `manuscript/` | Main analysis (run 1): scripts, derived tables and figures. See `manuscript/README.md`. |
 | `revision/` | Additional analyses: scripts and result tables, venue probe, swapped-examples test, clinician benchmark summary, flow diagram script. See `revision/README.md`. |
@@ -46,7 +46,7 @@ The scripts rewrite `manuscript/out/`, `manuscript/tables/` and the figures. `00
 
 ## Additional analyses
 
-Download `outputs_runs_2_3.zip` from release `v1.2` and unzip it at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist. Then:
+Download `outputs_runs_2_3.zip` from release `v1.3` and unzip it at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist. Then:
 
 ```bash
 python revision/analyses/run_all.py

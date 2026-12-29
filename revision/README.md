@@ -17,7 +17,7 @@ The article texts (PMC XML, blinded text, cleaned text) are not distributed. The
 
 ## Run
 
-1. Unzip the release asset `outputs_runs_2_3.zip` (release `v1.2`) at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist next to `run_1.json`.
+1. Unzip the release asset `outputs_runs_2_3.zip` (release `v1.3`) at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist next to `run_1.json`.
 2. In the environment described in the root `README.md`:
 
 ```bash

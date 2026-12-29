@@ -35,6 +35,8 @@ from plot_utils import (  # noqa: E402
 from sklearn.metrics import cohen_kappa_score
 from scipy import stats as scipy_stats
 
+REC_ORDER = ["accept", "minor_revisions", "major_revisions", "reject"]
+
 
 def fleiss_kappa(M: np.ndarray) -> float:
     """Fleiss' kappa for an N×k tally matrix (rows=items, cols=categories)."""
@@ -129,7 +131,7 @@ def main() -> None:
         kt = cohen_kappa_score(sub[ta].astype(int), sub[tb].astype(int), weights="quadratic") if len(sub) else np.nan
 
         sub_r = master[[ra, rb]].dropna()
-        rec_kappa = cohen_kappa_score(sub_r[ra], sub_r[rb], weights="linear") if len(sub_r) else np.nan
+        rec_kappa = cohen_kappa_score(sub_r[ra], sub_r[rb], labels=REC_ORDER, weights="linear") if len(sub_r) else np.nan
 
         sub_o = master[[oa, ob]].dropna()
         if len(sub_o) >= 3:
@@ -205,7 +207,7 @@ def main() -> None:
     fk = fleiss_kappa(M)
     krip = ordinal_krippendorff_alpha(inter[sub_cols].astype(float).to_numpy())
 
-    inter_oq = master.dropna(subset=overall_cols)
+    inter_oq = inter.dropna(subset=overall_cols)
     icc = icc21_absolute(inter_oq[overall_cols].astype(float).to_numpy())
     print(f"Intersection (all 7 models, overall_quality): {len(inter_oq)}")
 
