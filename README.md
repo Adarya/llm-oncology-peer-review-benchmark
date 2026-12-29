@@ -9,7 +9,7 @@ Code, prompts, model outputs and derived tables for a benchmark in which seven l
 | `oncoblind/` | Pipeline that converts JATS XML to blinded markdown. |
 | `scripts/` | Corpus acquisition, sampling, blinding and model-run scripts. See `scripts/README.md`. |
 | `prompts/` | Prompts (version 1.0), rubric and JSON output schema. See `prompts/README.md`. |
-| `results/` | Model outputs, one JSON file per model, manuscript and run: `results/<model>/<PMCID>/run_<n>.json`. Run 1 is in the repository. Runs 2 and 3 are in the release asset `outputs_runs_2_3.zip` (release `v1.1-revision`). |
+| `results/` | Model outputs, one JSON file per model, manuscript and run: `results/<model>/<PMCID>/run_<n>.json`. Run 1 is in the repository. Runs 2 and 3 are in the release asset `outputs_runs_2_3.zip` (release `v1.2`). |
 | `corpus_tracker.csv` | The 497 sampled records: tier, journal, cancer domain, study type, blinding checks. |
 | `manuscript/` | Main analysis (run 1): scripts, derived tables and figures. See `manuscript/README.md`. |
 | `revision/` | Additional analyses: scripts and result tables, venue probe, swapped-examples test, clinician benchmark summary, flow diagram script. See `revision/README.md`. |
@@ -46,7 +46,7 @@ The scripts rewrite `manuscript/out/`, `manuscript/tables/` and the figures. `00
 
 ## Additional analyses
 
-Download `outputs_runs_2_3.zip` from release `v1.1-revision` and unzip it at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist. Then:
+Download `outputs_runs_2_3.zip` from release `v1.2` and unzip it at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist. Then:
 
 ```bash
 python revision/analyses/run_all.py
@@ -61,7 +61,7 @@ python revision/figures/make_flow_diagram.py
 
 - **Anthropic models (Claude Opus 4.7, Sonnet 4.6, Haiku 4.5), all three runs.** An interactive Claude Code session sent batches of manuscripts to sub-agents. Each manuscript was assessed in one pass through the five specialist prompts and then the chief prompt, returning one JSON output. Outputs are labelled `single-agent`, except one Claude Opus 4.7 run-1 output (PMC12679900), which is labelled `multi-agent`.
 - **Gemini 3 Flash Preview.** `scripts/11_run_eval_gemini.py`, Google Gen AI SDK for Python: five specialist calls, then a chief call, temperature 0.3. Outputs are labelled `multi-agent`. One full run and a partial second run (229 articles).
-- **OpenAI models (GPT-5.5, GPT-5.4 mini, GPT-5.2, medium reasoning effort).** Codex command-line interface, with the specialists and the chief as separate agents. Outputs are labelled `multi-agent`.
+- **OpenAI models (GPT-5.5, GPT-5.4 mini, GPT-5.2, medium reasoning effort).** Codex command-line interface. Outputs are labelled `multi-agent`.
 
 `scripts/08_run_eval.py` and `scripts/12_run_eval_cursor.py` did not produce the outputs analysed in the paper.
 

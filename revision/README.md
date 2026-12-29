@@ -10,14 +10,14 @@ Additional analyses of the paper. All scripts run from the repository root. None
 | `data/` | Input tables: `jcr_values.csv` (Journal Impact Factors and categories read from Journal Citation Reports on 28 October 2026, and the tier under each band set), `publication_dates.csv` (dates from the PMC XML, linked preprints from Europe PMC, presence of a meeting-presentation statement), `text_features.csv` (length, counts and keyword flags of the blinded texts). `output_text_match.csv` holds, for each output, the similarity between its text and the blinded text of its manuscript, the rank of that manuscript among all sampled manuscripts, and the most similar manuscript. |
 | `venue_probe/` | `run_probe.py` (runner), `probe_prompt.md` (prompt), `clean.py` (writes the cleaned text), `sample_probe.csv` (the 496 records probed), call logs in `probe_claude-opus-4-7_original/` (blinded text, 496 logs), `probe_claude-opus-4-7_cleaned/` (cleaned text, 496 logs) and `probe_claude-sonnet-4-6_original/` (blinded text, 460 logs), `probe_summary.py` and its output `probe_summary.txt`. |
 | `swapped_examples_test/` | `run_review_single.py` (runner), `prompts_swap/` (chief prompt with swapped example journals), `sample.csv` (the 100 manuscripts), call logs in `original_examples/` and `swapped_examples/` (100 each), `compare_swap.py` and its outputs `swapped_examples_tiers.csv` and `swapped_examples_summary.txt`. |
-| `clinician_benchmark/` | `benchmark_summary.py` and its output `benchmark_summary.csv`. The individual ratings are available from the corresponding author on request. |
+| `clinician_benchmark/` | `benchmark_summary.py` and its output `benchmark_summary.csv`. Individual ratings are not included. |
 | `figures/` | `make_flow_diagram.py` (corpus flow diagram). |
 
 The article texts (PMC XML, blinded text, cleaned text) are not distributed. The call logs hold the SHA-256 of the manuscript and of the prompt, the model answer, the timing and, for the swapped-examples test, the cost reported by Claude Code; they do not hold the manuscript text. Local file paths in the logged command lines are elided.
 
 ## Run
 
-1. Unzip the release asset `outputs_runs_2_3.zip` (release `v1.1-revision`) at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist next to `run_1.json`.
+1. Unzip the release asset `outputs_runs_2_3.zip` (release `v1.2`) at the repository root, so that `results/<model>/<PMCID>/run_2.json` and `run_3.json` exist next to `run_1.json`.
 2. In the environment described in the root `README.md`:
 
 ```bash

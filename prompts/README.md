@@ -15,4 +15,4 @@ Version 1.0 prompt files, used in every run reported in the paper. The study was
 | `shared/schema.json` | JSON output schema |
 | `v1.1/` | Version 1.1 of `03_specialist_reporting.md` and `shared/rubric.md`; not used in the paper |
 
-Each manuscript is assessed with the five specialist prompts and then the chief prompt, and one JSON output conforming to `shared/schema.json` is written to `results/<model>/<PMCID>/run_<n>.json`. Delivery differed by provider: one pass per manuscript for the Anthropic models, separate specialist and chief calls for Gemini 3 Flash Preview, and separate agents in Codex for the OpenAI models (see the root `README.md`).
+Each manuscript is assessed with the five specialist prompts and then the chief prompt, and one JSON output conforming to `shared/schema.json` is written to `results/<model>/<PMCID>/run_<n>.json`. Delivery differed by provider: one pass per manuscript for the Anthropic models, separate specialist and chief calls for Gemini 3 Flash Preview, and Codex for the OpenAI models (see the root `README.md`).

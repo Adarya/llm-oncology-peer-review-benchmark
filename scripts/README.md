@@ -7,7 +7,7 @@ Run from the repository root. Steps 1 to 7 build the corpus; the article texts t
 | `config.py` | Journals, quotas, date window, random seed. `NCBI_EMAIL` is read from the environment | Settings for steps 1 to 7 |
 | `01_enumerate_pmids.py` | Lists eligible PubMed records per journal (PMC Open Access, date window) | Yes: enumeration |
 | `02_classify_stratify.py` | Assigns cancer domain and study type from MeSH headings and keywords | Yes: strata |
-| `03_sample.py` | Stratified random sample per journal quota (seed 42) | Yes: the 497 sampled records |
+| `03_sample.py` | Stratified random sample per journal quota | Yes: the 497 sampled records |
 | `04_fetch_jats.py` | Downloads the JATS XML of each sampled article from PMC | Yes: source texts |
 | `05_run_oncoblind.py` | Runs `oncoblind/` to produce the blinded markdown | Yes: blinded texts |
 | `06_build_tracker.py` | Builds `corpus_tracker.csv` | Yes |
